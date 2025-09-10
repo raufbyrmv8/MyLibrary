@@ -1,0 +1,6 @@
+rootProject.name = 'MyLibrary'
+
+include 'common'
+include 'library-ms'
+include 'notification-ms'
+include 'user-ms'

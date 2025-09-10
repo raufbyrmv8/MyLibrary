@@ -1,0 +1,39 @@
+version: '3.3'
+services:
+  user-ms-db:
+    image: postgres
+    ports:
+      - "9003:5432"
+    volumes:
+      - db_data_user:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: user-ms
+
+  library-ms-db:
+    image: postgres
+    ports:
+      - "9001:5432"
+    volumes:
+      - db_data_library:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: library-ms
+
+  notification-ms-db:
+    image: postgres
+    ports:
+      - "9002:5432"
+    volumes:
+      - db_data_notification:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: notification-ms
+
+volumes:
+  db_data_user: {}
+  db_data_library: {}
+  db_data_notification: {}
